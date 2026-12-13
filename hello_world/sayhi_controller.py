@@ -2,15 +2,20 @@
 import argparse
 import random
 import struct
+import sys
 import threading
 import time
+from pathlib import Path
 
 from unitree_sdk2py.a2.audio.audio_client import AudioClient
 from unitree_sdk2py.core.channel import ChannelFactoryInitialize, ChannelSubscriber
 from unitree_sdk2py.idl.unitree_hg.msg.dds_ import LowState_
 
-from list_gestures import ERRORS, R1ArmActionClient
-from sayhi import load_robot_pcm
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from list_gestures.list_gestures import ERRORS, R1ArmActionClient
+from hello_world.sayhi import load_robot_pcm
 
 
 BUTTON_BITS = {
@@ -175,7 +180,7 @@ def main():
 
     clips = {}
     for combo, config in CLIPS.items():
-        path = config["path"]
+        path = Path(__file__).resolve().parent / "audio" / config["path"]
         pcm = load_robot_pcm(path)
         clips[combo] = {
             "pcm": pcm,

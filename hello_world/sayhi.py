@@ -8,7 +8,10 @@ from unitree_sdk2py.a2.audio.audio_client import AudioClient
 from unitree_sdk2py.core.channel import ChannelFactoryInitialize
 
 
-DEFAULT_WAV = Path(__file__).with_name("privitanie-willow-SK-povodny-text-16k-mono.wav")
+DEMO_DIR = Path(__file__).resolve().parent
+DEFAULT_WAV = DEMO_DIR.parent / "local-wavs" / "privitanie-willow-SK-povodny-text-16k-mono.wav"
+if not DEFAULT_WAV.is_file():
+    DEFAULT_WAV = DEMO_DIR / "audio" / "1_Vitajte_Mark_B-16k-mono.wav"
 ROBOT_SAMPLE_RATE = 16_000
 ROBOT_CHANNELS = 1
 SAMPLE_WIDTH_BYTES = 2
